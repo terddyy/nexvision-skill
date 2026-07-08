@@ -5,7 +5,7 @@ description: Agentic NexVision Daily Standup Update (DSU) workspace manager. Use
 
 # NexVision DSU Writer
 
-Create, organize, and autosave NexVision Daily Standup Updates with minimal user effort. Treat the user-provided DSU root folder as the workspace database. Use `scripts/save_dsu.py` for all DSU file/profile/index writes.
+Create, organize, and autosave NexVision Daily Standup Updates with minimal user effort. Treat the user-provided DSU root folder as the workspace database. Use `scripts/save_dsu.py` as the only supported path for DSU file/profile/index writes.
 
 ## Agentic Flow
 
@@ -27,7 +27,7 @@ Create, organize, and autosave NexVision Daily Standup Updates with minimal user
    - Blockers. Always ask; never assume none.
 5. Draft the DSU in the required format.
 6. Autosave the DSU with `scripts/save_dsu.py` once enough information exists.
-7. Report the saved path and any profile/index files created or updated.
+7. Show the DSU text and saved path. Keep employee-facing output concise.
 
 ## Workspace Layout
 
@@ -121,6 +121,7 @@ Any blockers?
 ```
 
 The script prints JSON containing `saved_path`, `profile_path`, `index_path`, and `versioned`.
+Parse the script JSON output and report the saved DSU path to the user. Mention profile/index paths only when they are relevant to setup, troubleshooting, or the user asks.
 
 ## Daily DSU Rules
 
@@ -147,7 +148,7 @@ The script prints JSON containing `saved_path`, `profile_path`, `index_path`, an
 - Do not invent work, blockers, tools, outcomes, or implementation details.
 - Preserve project and product names as provided.
 - Prefer the style found in the DSU workspace over generic wording.
-- After saving, show the DSU and the saved path.
+- After saving, show the DSU and saved path.
 
 ## Output Format
 
