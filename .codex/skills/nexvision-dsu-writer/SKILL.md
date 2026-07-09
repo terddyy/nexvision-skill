@@ -1,6 +1,6 @@
 ---
 name: nexvision-dsu-writer
-description: Agentic NexVision Daily Standup Update (DSU) workspace manager. Use when the user wants to draft, polish, create, autosave, organize, or manage a DSU/daily update/standup update using a DSU root folder with daily folders, profile memory, index memory, current-date formatting, previous DSU inference, blockers, and script-backed non-overwriting versioned saves.
+description: Agentic NexVision Daily Standup Update (DSU) workspace manager. Use when the user wants to draft, polish, create, autosave, organize, or manage a DSU/daily update/standup update, including quick "I also did..." lists for today's completed work, using a DSU root folder with daily folders, profile memory, index memory, current-date formatting, previous DSU inference, blockers, and script-backed non-overwriting versioned saves.
 ---
 
 # NexVision DSU Writer
@@ -19,10 +19,11 @@ Create, organize, and autosave NexVision Daily Standup Updates with minimal user
    - Sender name from profile, index, or consistent DSU history.
    - Format, tone, bullet length, project names, and recent work streams.
    - Candidate completed work from the latest DSU/index `What will be done today`.
+   - Additional completed-work notes from the user's current message, especially phrases like `I also did this`, `did that`, `worked on X`, or semicolon/newline-separated work lists.
 4. Ask only for missing daily facts:
    - Sender name, only if not inferred.
    - Last working day.
-   - Confirmation or correction of inferred completed work, or completed work if no useful inference exists.
+   - Confirmation or correction of inferred completed work, or completed work if no useful inference exists. If the user already gave quick completed-work notes, include them in the draft and ask only about unclear or missing items.
    - Today's planned work.
    - Blockers. Always ask; never assume none.
 5. Draft the DSU in the required format.
@@ -91,6 +92,7 @@ Use JSON memory files as convenience only. Current user instructions override st
 
 - Autosave by default after drafting a complete DSU by calling `scripts/save_dsu.py`.
 - Pass the DSU root, name, date, display date, last working day, completed work, planned work, blockers, and full DSU text to the script.
+- Pass each completed-work bullet as its own `--completed` argument when possible. If the user supplied a compact list, newline-separated list, or semicolon-separated list, split it into separate completed-work bullets before saving.
 - Let the script create today's daily folder, write `name.txt`, create `name-v2.txt`/`name-v3.txt` when needed, and update profile/index JSON.
 - Do not migrate old flat DSU files unless the user explicitly asks.
 - Do not delete, rename, or rewrite older DSUs as part of normal DSU creation.
@@ -131,7 +133,24 @@ Parse the script JSON output and report the saved DSU path to the user. Mention 
 - Ask for the last working day because it may not be the previous calendar day.
 - Keep the heading `What was done yesterday` even when the last working day was not literally yesterday.
 - If prior planned work is inferred as completed work, ask the user to confirm or correct it before using it.
+- If the user calls the skill with a message like `I also did this, did that...`, treat those notes as completed work for today's DSU. Merge them with any confirmed inferred completed work, remove exact duplicates, polish the wording, and keep them under `What was done yesterday`.
 - Write `- None` for blockers only when the user says there are no blockers.
+
+## Quick Completed-Work Capture
+
+Use this shortcut when the user's main input is a list of things already done:
+
+```text
+Use $nexvision-dsu-writer. I also did the login fix, reviewed the CRM campaign flow, and updated the dashboard copy.
+```
+
+Expected behavior:
+
+- Read the DSU workspace as usual.
+- Use the current date for the DSU.
+- Convert the quick notes into concise completed-work bullets.
+- Combine them with confirmed carryover work from the previous DSU when appropriate.
+- Continue asking only for missing last working day, planned work, blockers, or unclear items.
 
 ## Sparse Or Messy History
 

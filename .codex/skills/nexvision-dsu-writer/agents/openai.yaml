@@ -1,7 +1,7 @@
 interface:
   display_name: "NexVision DSU Writer"
-  short_description: "Drafts and saves NexVision daily standups"
-  default_prompt: "Use $nexvision-dsu-writer to create and save my NexVision DSU."
+  short_description: "Drafts and saves NexVision daily standups, including quick completed-work lists"
+  default_prompt: "Use $nexvision-dsu-writer to create and save my NexVision DSU. I also did..."
 
 policy:
   allow_implicit_invocation: true
